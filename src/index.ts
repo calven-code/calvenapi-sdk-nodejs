@@ -13,3 +13,4 @@ WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 export * from './clients'
 export * from './types'
+export * from './exception'

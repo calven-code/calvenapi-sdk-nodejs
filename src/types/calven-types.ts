@@ -15,6 +15,9 @@ export enum CalvenResultCode {
   SUCCESS = 0,
   USERNOTFOUND = 1,
   LOCATIONNOTFOUND = 2,
+  /** An occupancy or presence event is too far in the future, or time off has an invalid date range. */
+  INVALIDDATE = 3,
+  FAILURE = 4,
 }
 
 export enum CalvenLocationType {

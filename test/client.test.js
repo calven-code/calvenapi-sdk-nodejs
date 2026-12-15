@@ -1,7 +1,7 @@
 const { afterEach, beforeEach, test } = require('node:test')
 const assert = require('node:assert/strict')
 const http = require('node:http')
-const { CalvenAPI } = require('..')
+const { CalvenAPI, ServiceError } = require('..')
 
 let server
 let baseUrl
@@ -73,3 +73,10 @@ for (const timeZone of ['America/New_York', 'UTC', 'Australia/Sydney']) {
     assert.deepEqual(requests.at(-1).body.timeOffEvents, [expected, expected])
   })
 }
+
+test('throws the exported ServiceError when baseUrl is not a URL', () => {
+  assert.throws(
+    () => CalvenAPI.occupancyClient('key', 'secret', { baseUrl: 'nope' }),
+    (error) => error instanceof ServiceError
+  )
+})
