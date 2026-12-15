@@ -53,3 +53,23 @@ test('gets a new token when the old one is about to expire', async () => {
 
   assert.equal(authRequests().length, 2)
 })
+
+for (const timeZone of ['America/New_York', 'UTC', 'Australia/Sydney']) {
+  test(`sends the time off dates the caller gave in ${timeZone}`, async (t) => {
+    const originalTimeZone = process.env.TZ
+    process.env.TZ = timeZone
+    t.after(() => {
+      if (originalTimeZone === undefined) delete process.env.TZ
+      else process.env.TZ = originalTimeZone
+    })
+    const client = CalvenAPI.timeoffClient('key', 'secret', { baseUrl })
+
+    await client.sendTimeOff([
+      { startDate: new Date('2026-02-26'), endDate: new Date('2026-02-27') },
+      { startDate: new Date(2026, 1, 26), endDate: new Date(2026, 1, 27) },
+    ])
+
+    const expected = { startDate: '2026-02-26', endDate: '2026-02-27' }
+    assert.deepEqual(requests.at(-1).body.timeOffEvents, [expected, expected])
+  })
+}
