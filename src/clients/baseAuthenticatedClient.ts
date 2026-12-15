@@ -13,12 +13,7 @@ WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 import { AxiosInstance, InternalAxiosRequestConfig } from 'axios'
 import { BaseClient } from './baseClient'
-import {
-  CalvenApiTokenResponse,
-  CalvenClientConfig,
-  CalvenTimeOffRequest,
-  CalvenTimeOffResponse,
-} from '../types'
+import { CalvenApiTokenResponse, CalvenClientConfig } from '../types'
 import { AuthClient } from './auth-client'
 
 // Get a new token a minute early, so the old one can't expire on its way to the server.

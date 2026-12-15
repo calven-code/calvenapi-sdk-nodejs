@@ -11,7 +11,7 @@ WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 */
 
-import { AxiosInstance, InternalAxiosRequestConfig } from 'axios'
+import { AxiosInstance } from 'axios'
 import {
   CalvenOccupancyEvent,
   CalvenOccupancyRequest,
@@ -19,7 +19,6 @@ import {
   CalvenClientConfig,
 } from '../types'
 import { BaseAuthenticatedClient } from './baseAuthenticatedClient'
-import { CALVEN_API_BASE } from '../types'
 
 /**
  * OccupancyClient

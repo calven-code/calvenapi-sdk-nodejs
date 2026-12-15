@@ -30,7 +30,7 @@ export class CalvenAPI {
    * @param secret The secret to use when authenticating with Calven.
    * @param config The Calven API client configuration.
    * @param correlationId The correlation ID to use when sending requests to Calven.  This is optional.
-   * @returns A new `OccupancyClient` instance.
+   * @returns A new `AccessCredentialClient` instance.
    */
 
   static accessCredentialClient(
@@ -66,7 +66,7 @@ export class CalvenAPI {
    * @param secret The secret to use when authenticating with Calven.
    * @param config The Calven API client configuration.
    * @param correlationId The correlation ID to use when sending requests to Calven.  This is optional.
-   * @returns A bw `PresenceClient` instance.
+   * @returns A new `PresenceClient` instance.
    */
 
   static presenceClient(

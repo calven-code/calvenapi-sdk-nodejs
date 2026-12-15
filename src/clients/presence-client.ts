@@ -11,9 +11,8 @@ WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 */
 
-import { AxiosInstance, InternalAxiosRequestConfig } from 'axios'
+import { AxiosInstance } from 'axios'
 import {
-  CALVEN_API_BASE,
   CalvenClientConfig,
   CalvenPresenceEvent,
   CalvenPresenceRequest,
