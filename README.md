@@ -14,6 +14,7 @@ The library provides clients for the following Calven API services:
 * Occupancy events
 * Presence events
 * Timeoff notification events
+* Access credentials
 
 The library exposes the `CalvenAPI` class, which provides static factory methods for creating clients for the above services.
 
@@ -42,10 +43,10 @@ const occupancyResult = await occupancyClient.sendOccupancy('my-source-id',[occu
 ### Presence client
 
 ```typescript
-import { CalvenClient, CalvenPresenceEvent, CalvenLocationType } from '@calven-code/client'
+import { CalvenAPI, CalvenPresenceEvent, CalvenLocationType } from '@calven-code/calvenapi'
 import {v4 as uuidv4} from 'uuid'
 
-const presenceClient = CalvenClient.presenceClient(apiKey,apiSecret)
+const presenceClient = CalvenAPI.presenceClient(apiKey,apiSecret)
 
 const presenceEvent: CalvenPresenceEvent = {
   eventId: uuidv4(),
@@ -62,10 +63,10 @@ const presenceResult = await presenceClient.sendPresence('my-source-id',[presenc
 ### Timeoff client
 
 ```typescript
-import { CalvenClient, CalvenTimeOffEvent, CalvenTimeOffEventType } from '@calven-code/client'
+import { CalvenAPI, CalvenTimeOffEvent, CalvenTimeOffEventType, CalvenTimeOffType } from '@calven-code/calvenapi'
 import {v4 as uuidv4} from 'uuid'
 
-const timeoffClient = CalvenClient.timeoffClient(apiKey,apiSecret)
+const timeoffClient = CalvenAPI.timeoffClient(apiKey,apiSecret)
 
 const timeOffEvent: CalvenTimeOffEvent = {
   eventId:uuidv4(),
@@ -76,7 +77,34 @@ const timeOffEvent: CalvenTimeOffEvent = {
   timeOffType: CalvenTimeOffType.LEAVE
 }
 
-const timeOffResult = await timeoffClient.sendTimeoff([timeOffEvent])
+const timeOffResult = await timeoffClient.sendTimeOff([timeOffEvent])
+```
+
+The client sends only the date, not the time. You can make the date in local time, as above, or from an ISO date such as `new Date('2023-02-26')`.
+
+### Access credential client
+
+```typescript
+import { CalvenAPI, CalvenAccessCredentialData } from '@calven-code/calvenapi'
+import {v4 as uuidv4} from 'uuid'
+
+const accessCredentialClient = CalvenAPI.accessCredentialClient(apiKey,apiSecret)
+
+const accessCredentials: CalvenAccessCredentialData = {
+  updateId: uuidv4(),
+  username: 'Mary.Jones@example.com',
+  credentials: [
+    {
+      active: true,
+      cardNumber: '1234567890',
+      credentialType: 'Mifare',
+      facilityCode: '100',
+      scanData: ['100:1234567890'],
+    },
+  ],
+}
+
+await accessCredentialClient.sendAccessCredentials([accessCredentials])
 ```
 
 ## Endpoint and region selection
@@ -84,12 +112,12 @@ const timeOffResult = await timeoffClient.sendTimeoff([timeOffEvent])
 The Calven API is available in multiple regions.  You can specify the region to use by passing an optional `CalvenClientConfig` when
 creating a client.  If you do not specify a region, the client will use the default region, which is the US.
 
-For example, to select the Austrialian region:
+For example, to select the Australian region:
 
 ```typescript
-import { CalvenAPIRegion, CalvenClient, CalvenLocationType, CalvenPresenceEvent, } from '@calven-code/client'
+import { CalvenAPI, CalvenAPIRegion } from '@calven-code/calvenapi'
 
-const presenceClient = CalvenClient.presenceClient(apiKey,apiSecret, { region: CalvenAPIRegion.AU})
+const presenceClient = CalvenAPI.presenceClient(apiKey,apiSecret, { region: CalvenAPIRegion.AU})
 ```
 
 You can also pass a `baseUrl` in the `CalvenClientConfig` to specify a custom Calven API URL.  The default value

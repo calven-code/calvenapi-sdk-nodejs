@@ -21,6 +21,8 @@ import {
 } from '../types'
 import { BaseAuthenticatedClient } from './baseAuthenticatedClient'
 
+const MS_PER_DAY = 24 * 60 * 60 * 1000
+
 /** TimeoffClient
  *  This client is used to send time off events to Calven.
  */
@@ -88,9 +90,17 @@ export class TimeoffClient extends BaseAuthenticatedClient<
     return JSON.stringify(request)
   }
 
+  // new Date('2026-02-26') is midnight UTC, which is still the 25th in New York.
+  // new Date(2026, 1, 26) is midnight local time, which is still the 25th UTC in Sydney.
+  // Read a date at midnight UTC as a UTC date and any other as local, so both give the 26th.
   private formatDate(date: Date): string {
-    return `${date.getFullYear()}-${(date.getMonth() + 1)
+    const isMidnightUtc = date.getTime() % MS_PER_DAY === 0
+    const [year, month, day] = isMidnightUtc
+      ? [date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()]
+      : [date.getFullYear(), date.getMonth(), date.getDate()]
+
+    return `${year}-${(month + 1).toString().padStart(2, '0')}-${day
       .toString()
-      .padStart(2, '0')}-${date.getDate().toString().padStart(2, '0')}`
+      .padStart(2, '0')}`
   }
 }

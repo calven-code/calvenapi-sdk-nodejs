@@ -13,7 +13,11 @@ WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 import { ServiceError } from '../exception'
 import axios, { AxiosInstance, AxiosRequestConfig } from 'axios'
-import { CalvenClientConfig, DEFAULT_CALVEN_CLIENT_CONFIG } from '../types'
+import {
+  CALVEN_API_BASE,
+  CalvenClientConfig,
+  DEFAULT_CALVEN_CLIENT_CONFIG,
+} from '../types'
 
 export class BaseClient<T, R> {
   axios: AxiosInstance
@@ -23,11 +27,13 @@ export class BaseClient<T, R> {
     public readonly path: string,
     public readonly correlationId?: string
   ) {
-    const baseUrl = config.baseUrl ?? DEFAULT_CALVEN_CLIENT_CONFIG.baseUrl
+    const baseUrl = config.baseUrl ?? CALVEN_API_BASE
     const region = config.region ?? DEFAULT_CALVEN_CLIENT_CONFIG.region
 
     try {
-      const url = new URL(path, baseUrl).toString()
+      // Without a trailing slash, URL drops the last part of the base path.
+      const base = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`
+      const url = new URL(path, base).toString()
 
       this.axios = axios.create({
         baseURL: url,

@@ -21,6 +21,9 @@ import {
 } from '../types'
 import { AuthClient } from './auth-client'
 
+// Get a new token a minute early, so the old one can't expire on its way to the server.
+const TOKEN_EXPIRY_MARGIN_MS = 60 * 1000
+
 export class BaseAuthenticatedClient<T, R> extends BaseClient<T, R> {
   axios: AxiosInstance
 
@@ -40,7 +43,7 @@ export class BaseAuthenticatedClient<T, R> extends BaseClient<T, R> {
   async intercept(
     config: InternalAxiosRequestConfig
   ): Promise<InternalAxiosRequestConfig> {
-    if (!this.token || this.token.expiration < Date.now()) {
+    if (!this.token || this.isExpired(this.token)) {
       const authClient = new AuthClient(
         this.apiKey,
         this.secret,
@@ -64,5 +67,12 @@ export class BaseAuthenticatedClient<T, R> extends BaseClient<T, R> {
         ...config.headers,
       },
     }
+  }
+
+  private isExpired(token: CalvenApiTokenResponse): boolean {
+    // Calven sends the expiry in seconds, but Date.now() is in milliseconds.
+    const expiresAt = token.expiration * 1000
+
+    return expiresAt - TOKEN_EXPIRY_MARGIN_MS <= Date.now()
   }
 }
