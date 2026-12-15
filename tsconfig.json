@@ -16,7 +16,6 @@
     "allowSyntheticDefaultImports": true,
     "rootDir": "./src",
     "types": ["node"],
-    "incremental": true,
     "strictNullChecks": true,
     "strictPropertyInitialization": false,
     "noImplicitAny": true,
