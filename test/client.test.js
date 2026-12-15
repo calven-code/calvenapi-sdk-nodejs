@@ -80,3 +80,19 @@ test('throws the exported ServiceError when baseUrl is not a URL', () => {
     (error) => error instanceof ServiceError
   )
 })
+
+for (const path of ['', '/', '/external', '/external/']) {
+  test(`keeps the path in a baseUrl ending in "${path}"`, async () => {
+    const client = CalvenAPI.occupancyClient('key', 'secret', {
+      baseUrl: baseUrl + path,
+    })
+
+    await client.sendOccupancy('source', [])
+
+    const prefix = path.replace(/\/$/, '')
+    assert.deepEqual(
+      requests.map((r) => r.url),
+      [`${prefix}/v1/auth/`, `${prefix}/v1/occupancy/`]
+    )
+  })
+}
