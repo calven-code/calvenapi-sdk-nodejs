@@ -104,7 +104,8 @@ const accessCredentials: CalvenAccessCredentialData = {
   ],
 }
 
-await accessCredentialClient.sendAccessCredentials([accessCredentials])
+// One result for each item you send
+const accessCredentialResults = await accessCredentialClient.sendAccessCredentials([accessCredentials])
 ```
 
 ## Endpoint and region selection

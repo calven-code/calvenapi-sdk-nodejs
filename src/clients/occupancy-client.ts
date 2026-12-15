@@ -18,6 +18,7 @@ import {
   CalvenOccupancyResponse,
   CalvenClientConfig,
 } from '../types'
+import { withParsedTimestamp } from './parse-timestamp'
 import { BaseAuthenticatedClient } from './baseAuthenticatedClient'
 import { CALVEN_API_BASE } from '../types'
 
@@ -69,6 +70,6 @@ export class OccupancyClient extends BaseAuthenticatedClient<
       occupancyEvents,
     }
 
-    return this.post(request)
+    return withParsedTimestamp(await this.post(request))
   }
 }

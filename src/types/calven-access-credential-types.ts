@@ -24,9 +24,10 @@ export interface CalvenAccessCredentialData {
 }
 
 export interface CalvenAccessCredential {
-  active: boolean
+  /** Defaults to true. */
+  active?: boolean
   cardNumber: string
-  credentialType: string
+  credentialType?: string
   facilityCode?: string
   scanData: string[]
 }
@@ -34,7 +35,7 @@ export interface CalvenAccessCredential {
 export interface CalvenAccessCredentialResponse {
   updateId: string
   result: CalvenAccessCredentialResultType
-  message: string
+  message?: string
   results: CalvenAccessCredentialResult[]
 }
 
@@ -42,7 +43,7 @@ export interface CalvenAccessCredentialResult {
   cardNumber: string
   facilityCode?: string
   result: CalvenAccessCredentialResultType
-  message: string
+  message?: string
 }
 
 export enum CalvenAccessCredentialResultType {

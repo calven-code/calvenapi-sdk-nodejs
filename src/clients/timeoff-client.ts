@@ -19,6 +19,7 @@ import {
   CalvenTimeOffRequest,
   CalvenTimeOffResponse,
 } from '../types'
+import { withParsedTimestamp } from './parse-timestamp'
 import { BaseAuthenticatedClient } from './baseAuthenticatedClient'
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000
@@ -67,12 +68,14 @@ export class TimeoffClient extends BaseAuthenticatedClient<
       timeOffEvents,
     }
 
-    return this.post(request, {
+    const response = await this.post(request, {
       headers: {
         'Content-Type': 'application/json',
       },
       transformRequest: [this.transformRequest],
     })
+
+    return withParsedTimestamp(response)
   }
 
   private transformRequest = (data: CalvenTimeOffRequest) => {
