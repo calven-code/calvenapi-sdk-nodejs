@@ -16,7 +16,11 @@ beforeEach(async () => {
     let body = ''
     req.on('data', (chunk) => (body += chunk))
     req.on('end', () => {
-      requests.push({ url: req.url, body: JSON.parse(body) })
+      requests.push({
+        url: req.url,
+        headers: req.headers,
+        body: JSON.parse(body),
+      })
       const isAuth = req.url.endsWith('/v1/auth/')
       const expiration = Math.ceil(Date.now() / 1000) + tokenLifetimeSeconds
       res.setHeader('content-type', 'application/json')
@@ -96,3 +100,19 @@ for (const path of ['', '/', '/external', '/external/']) {
     )
   })
 }
+
+test('sends the correlation ID with every request', async () => {
+  const client = CalvenAPI.occupancyClient(
+    'key',
+    'secret',
+    { baseUrl },
+    'correlation-id'
+  )
+
+  await client.sendOccupancy('source', [])
+
+  assert.deepEqual(
+    requests.map((r) => r.headers.correlationid),
+    ['correlation-id', 'correlation-id']
+  )
+})

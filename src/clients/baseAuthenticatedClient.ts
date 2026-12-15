@@ -53,9 +53,6 @@ export class BaseAuthenticatedClient<T, R> extends BaseClient<T, R> {
 
       this.token = await authClient.getToken()
     }
-    if (this.correlationId) {
-      config.headers.correlationId = this.correlationId
-    }
 
     return {
       ...config,
