@@ -11,7 +11,7 @@ WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 */
 
-import { AxiosInstance, InternalAxiosRequestConfig } from 'axios'
+import { AxiosInstance } from 'axios'
 import { BaseClient } from './baseClient'
 import {
   CalvenApiTokenRequest,
@@ -27,8 +27,6 @@ export class AuthClient extends BaseClient<
   axios: AxiosInstance
 
   private static path = 'v1/auth'
-
-  private token: CalvenApiTokenResponse | undefined
 
   constructor(
     private readonly apiKey: string,

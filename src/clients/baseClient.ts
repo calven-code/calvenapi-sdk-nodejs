@@ -39,6 +39,7 @@ export class BaseClient<T, R> {
         baseURL: url,
         headers: {
           'x-calven-region': region,
+          ...(correlationId && { correlationId }),
         },
       })
     } catch (e) {

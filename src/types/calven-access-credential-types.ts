@@ -11,8 +11,6 @@ WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 */
 
-import { CalvenEventResult } from './calven-types'
-
 export interface CalvenAccessCredentialRequest {
   data: CalvenAccessCredentialData[]
 }

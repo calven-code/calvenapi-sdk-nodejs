@@ -11,9 +11,8 @@ WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 */
 
-import { AxiosInstance, InternalAxiosRequestConfig } from 'axios'
+import { AxiosInstance } from 'axios'
 import {
-  CALVEN_API_BASE,
   CalvenClientConfig,
   CalvenTimeOffEvent,
   CalvenTimeOffRequest,
@@ -54,7 +53,7 @@ export class TimeoffClient extends BaseAuthenticatedClient<
   }
 
   /**
-   * SendTimeOff
+   * sendTimeOff
    * This method is used to send time off events to Calven.
    * @param timeOffEvents The time off events to send to Calven.
    * @returns A `CalvenTimeOffResponse` instance.
