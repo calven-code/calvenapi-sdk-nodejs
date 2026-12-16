@@ -18,6 +18,7 @@ import {
   CalvenPresenceRequest,
   CalvenPresenceResponse,
 } from '../types'
+import { withParsedTimestamp } from './parse-timestamp'
 import { BaseAuthenticatedClient } from './baseAuthenticatedClient'
 
 /** PresenceClient
@@ -67,6 +68,6 @@ export class PresenceClient extends BaseAuthenticatedClient<
       presenceEvents,
     }
 
-    return this.post(request)
+    return withParsedTimestamp(await this.post(request))
   }
 }

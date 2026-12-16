@@ -23,7 +23,7 @@ export interface CalvenOccupancyEvent {
   timestamp: Date
   locationId: String
   locationType: CalvenLocationType
-  occupancy: number
+  occupancy?: number
   occupied: boolean
 }
 

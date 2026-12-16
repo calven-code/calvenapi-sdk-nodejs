@@ -26,7 +26,7 @@ import { BaseAuthenticatedClient } from './baseAuthenticatedClient'
 
 export class AccessCredentialClient extends BaseAuthenticatedClient<
   CalvenAccessCredentialRequest,
-  CalvenAccessCredentialResponse
+  CalvenAccessCredentialResponse[]
 > {
   axios: AxiosInstance
 
@@ -59,7 +59,7 @@ export class AccessCredentialClient extends BaseAuthenticatedClient<
 
   async sendAccessCredentials(
     data: CalvenAccessCredentialData[]
-  ): Promise<CalvenAccessCredentialResponse> {
+  ): Promise<CalvenAccessCredentialResponse[]> {
     const request: CalvenAccessCredentialRequest = {
       data,
     }

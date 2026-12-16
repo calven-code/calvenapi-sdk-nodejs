@@ -7,10 +7,12 @@ let server
 let baseUrl
 let requests
 let tokenLifetimeSeconds
+let eventResponse
 
 beforeEach(async () => {
   requests = []
   tokenLifetimeSeconds = 3600
+  eventResponse = {}
 
   server = http.createServer((req, res) => {
     let body = ''
@@ -24,7 +26,9 @@ beforeEach(async () => {
       const isAuth = req.url.endsWith('/v1/auth/')
       const expiration = Math.ceil(Date.now() / 1000) + tokenLifetimeSeconds
       res.setHeader('content-type', 'application/json')
-      res.end(JSON.stringify(isAuth ? { token: 'token', expiration } : {}))
+      res.end(
+        JSON.stringify(isAuth ? { token: 'token', expiration } : eventResponse)
+      )
     })
   })
 
@@ -56,6 +60,27 @@ test('gets a new token when the old one is about to expire', async () => {
   await client.sendOccupancy('source', [])
 
   assert.equal(authRequests().length, 2)
+})
+
+test('returns the response timestamp as a Date', async () => {
+  const timestamp = '2026-02-26T01:02:03.000Z'
+  eventResponse = { timestamp, results: [] }
+  const config = { baseUrl }
+
+  const responses = [
+    await CalvenAPI.occupancyClient('key', 'secret', config).sendOccupancy(
+      'source',
+      []
+    ),
+    await CalvenAPI.presenceClient('key', 'secret', config).sendPresence(
+      'source',
+      []
+    ),
+    await CalvenAPI.timeoffClient('key', 'secret', config).sendTimeOff([]),
+  ]
+
+  const expected = { timestamp: new Date(timestamp), results: [] }
+  assert.deepEqual(responses, [expected, expected, expected])
 })
 
 for (const timeZone of ['America/New_York', 'UTC', 'Australia/Sydney']) {
